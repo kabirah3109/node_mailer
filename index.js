@@ -46,7 +46,7 @@ app.post("/send-email", async (req, res) => {
     <p>Thank you for your message. We've received your inquiry and will get back to you soon.</p>
     <h3>Your message:</h3>
     <p>${message}</p>
-    <p>Best regards,<br>Your Team</p>
+    <p>Best regards,<br>BEERAH</p>
   `,
     });
 
