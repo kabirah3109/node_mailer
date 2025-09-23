@@ -63,16 +63,108 @@ app.get("/", (req, res) => {
     <!DOCTYPE html>
     <html>
     <head>
-      <title>Contact Form</title>
-      <style>
-        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; }
-        input, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
-        button { background: #007bff; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; }
-        .success { color: green; }
-        .error { color: red; }
-      </style>
+      <title>NodeMailer||Contact Form</title>
+       <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 15px;
+      background-color: #f8f9fa;
+      color: #212529;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #343a40;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #495057;
+      font-size: 1rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      border: 2px solid #ced4da;
+      border-radius: 8px;
+      transition: border-color 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 10px;
+    }
+  button:hover {
+      background-color: #0056b3;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .success {
+      color: #28a745;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.1rem;
+    }
+
+    .error {
+      color: #dc3545;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        margin: 10px;
+        padding: 10px;
+      }
+          h1 {
+        font-size: 1.5rem;
+      }
+      
+      input,
+      textarea,
+      button {
+        padding: 16px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
     </head>
     <body>
       <h1>Contact Me</h1>
@@ -130,30 +222,10 @@ app.get("/", (req, res) => {
   `);
 });
 
+
+
+
 app.listen(PORT, () => {
   console.log(`📧 Email server running on http://localhost:${PORT}`);
 });
 
-//
-// const info = await transporter.sendMail({
-//   from: process.env.GMAIL_USER,
-
-//   to: email,
-//   replyTo: email,
-//   subject: `New Contact Form Message from ${name}`,
-//   text: `
-//     Name: ${name}
-//     Email: ${email}
-//     Message: ${message}
-//   `,
-//   html: `
-//     <h2>New Contact Form Submission</h2>
-//     <p><strong>Name:</strong> ${name}</p>
-//     <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-//     <p><strong>Message:</strong></p>
-//     <p>${message}</p>
-//   `,
-// });
-//     subject: `Thank you for contacting us, ${name}!`,
-//     text: `
-//     Hello ${name},
